@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.5.1" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML">
+  <uml:Model xmi:id="_model" name="sztthf2">
+    <packagedElement xmi:type="uml:Package" xmi:id="52f5c9cf22" name="sztt">
+      <packagedElement xmi:type="uml:Actor" xmi:id="_0d25de479d" name="Gondozó">
+      </packagedElement>
+      <packagedElement xmi:type="uml:Actor" xmi:id="_7f3d389b5d" name="Adminisztrátor">
+      </packagedElement>
+      <packagedElement xmi:type="uml:Actor" xmi:id="_95840f4d27" name="Örökbefogadó">
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_3e442c500f" name="Szektorok kezelése">
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_7bd7e11dcb" name="Kennelek kezelése">
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_e5fb7fb581" name="Statisztikák megtekintése">
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_f723467fd5" name="Állatok nyilvántartása">
+        <extend xmi:type="uml:Extend" xmi:id="_beee34e596784baca65b09b35cab9b55" extendedCase="_21852c2e9d"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_58a9d9dbbd" name="Egészségügyi események kezelése">
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_ce98f788cb" name="Jelentkezések elbirálása">
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_21852c2e9d" name="Próbaidő lezárása">
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_53d6277d33" name="Állatok megtekintése és keresése">
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_7e5f41a850" name="Örökbefogadásra jelentkezés">
+        <include xmi:type="uml:Include" xmi:id="_82712676e9c74a17b482ef8b040d1197" addition="_53d6277d33"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_696236cdca" name="ShelterService">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_15577aa422e04388ba5d93bcda0eacbf" name="attribute" visibility="public" type="_prim_String">
+        </ownedAttribute>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="_f72338e408ae4032afab5b666222f576" name="login">
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_583b5d06dc" name="StatisticsResult">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_29d6c5305b394af192b1f3306e1547d2" name="attribute" visibility="public" type="_prim_String">
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_aad293bc78" name="SeeAnimals">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_71f8554ef3b1415d922ef8ba642f5a23" name="file" visibility="public" type="_prim_String">
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_d1a2c0bee4" name="Sector">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_d580b483b61846a79362f143430e28b3" name="active" visibility="public" type="_prim_bool">
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_c7fb5579da" name="Kennel">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_bcca590326c54975aaf3d9774876950b" name="maxSize" visibility="public" type="_prim_int">
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_f9c62c7cc6" name="HealthRecord">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_0ed8640c081b401bbab2dd34a13847cc" name="attribute" visibility="public" type="_prim_String">
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_ff44a6cce5" name="Caretaker">
+        <generalization xmi:type="uml:Generalization" xmi:id="_6d884c27e0884795ade1bba12cf63c03" general="_9957871828"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_8c95d89a2e" name="Animal">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_d55dc988e0ad41b89bf0dfb978fa9d20" name="attribute" visibility="public" type="_prim_String">
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_f112f3f793" name="Adopter">
+        <generalization xmi:type="uml:Generalization" xmi:id="_0848046a93194b4dba0f111649f29a38" general="_9957871828"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_56236d5651" name="Admin">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_7aa0c1311fa245b681090935cc7860ac" name="attribute" visibility="public" type="_prim_String">
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_dd6af17604" name="Main">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_1e5f2b92495a4575a4306c1e36826145" name="attribute" visibility="public" type="_prim_String">
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_c14a29f6bc" name="FileIn">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_a293a91a41a54c1a9cf34265801a3b9f" name="fileLocation" visibility="public" type="_prim_String">
+        </ownedAttribute>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="_0d6c9168e2664d87820b02f9a7090f46" name="ValidateFile">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_3cd99a0b1fb94f0e906f801b9a71dab2" direction="return" type="_prim_boolean"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="_dd5020369c8c4f19accd326e80086d5e" name="file"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_9957871828" name="User">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_bc0295d9391142b588d4eddea8df514f" name="name" visibility="public" type="_prim_String">
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_2e9891b691c4" name="" memberEnd="_586a9d7cc108 _543c018cf8a9">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_586a9d7cc108" name="" type="_56236d5651" association="_2e9891b691c4">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_543c018cf8a9" name="" type="_696236cdca" association="_2e9891b691c4">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_7a23bc4fb5cd" name="" memberEnd="_e55ef3315d20 _152326e8ce6e">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_e55ef3315d20" name="" type="_c14a29f6bc" association="_7a23bc4fb5cd">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_152326e8ce6e" name="" type="_696236cdca" association="_7a23bc4fb5cd">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_76c8fabc4695" name="" memberEnd="_ee3515e63803 _546162016cda">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_ee3515e63803" name="" type="_9957871828" association="_76c8fabc4695">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_546162016cda" name="" type="_696236cdca" association="_76c8fabc4695">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_e22c8468784b" name="" memberEnd="_4cfe6b33841f _84df34a9cbc8">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_4cfe6b33841f" name="" type="_696236cdca" association="_e22c8468784b">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_84df34a9cbc8" name="" type="_dd6af17604" association="_e22c8468784b">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_8b633f8a7d1d" name="" memberEnd="_df24a28981bd _9729b1bb6ec7">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_df24a28981bd" name="" type="_696236cdca" association="_8b633f8a7d1d">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_9729b1bb6ec7" name="" type="_d1a2c0bee4" association="_8b633f8a7d1d">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_7c6cfba3311a" name="" memberEnd="_7ab4bea55613 _a2a5dc7f0d00">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_7ab4bea55613" name="" type="_c7fb5579da" association="_7c6cfba3311a" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_fb7ae0725cd040c5b7d0e654dd1b9ce7" value="10"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_5a03e25b1b8e404ba7dc40800a19e7af" value="10"/>
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_a2a5dc7f0d00" name="" type="_d1a2c0bee4" association="_7c6cfba3311a">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_2f56911e268c" name="" memberEnd="_6482c13d08e2 _d0b956d82425">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_6482c13d08e2" name="" type="_c7fb5579da" association="_2f56911e268c">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_d0b956d82425" name="" type="_8c95d89a2e" association="_2f56911e268c">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_78a413d5f437" name="" memberEnd="_36881b302b6a _ead3ffa90126">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_36881b302b6a" name="" type="_56236d5651" association="_78a413d5f437">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_ead3ffa90126" name="" type="_d1a2c0bee4" association="_78a413d5f437">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_ecc836c979dc" name="" memberEnd="_4f06e41b34b3 _356d105d5c84">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_4f06e41b34b3" name="" type="_56236d5651" association="_ecc836c979dc">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_356d105d5c84" name="" type="_c7fb5579da" association="_ecc836c979dc">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_a839bda1d037" name="" memberEnd="_0e014a40c45d _84b0905bfde9">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_0e014a40c45d" name="" type="_8c95d89a2e" association="_a839bda1d037">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_84b0905bfde9" name="" type="_f9c62c7cc6" association="_a839bda1d037">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_9a83448866e2" name="" memberEnd="_572052d7be7a _652ffa3d1456">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_572052d7be7a" name="" type="_ff44a6cce5" association="_9a83448866e2">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_652ffa3d1456" name="" type="_8c95d89a2e" association="_9a83448866e2">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_1ecc7bde89fe" name="" memberEnd="_8674abfdbd8f _7c1eaf35dbb9">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_8674abfdbd8f" name="" type="_ff44a6cce5" association="_1ecc7bde89fe">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_7c1eaf35dbb9" name="" type="_c7fb5579da" association="_1ecc7bde89fe">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_c01d7fd4861c" name="" memberEnd="_8f43cb6838a5 _a4fb140476a0">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_8f43cb6838a5" name="" type="_ff44a6cce5" association="_c01d7fd4861c">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_a4fb140476a0" name="" type="_f9c62c7cc6" association="_c01d7fd4861c">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_4fa9a57cb068" name="" memberEnd="_e905bea92094 _d90c6d6fa995">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_e905bea92094" name="" type="_f112f3f793" association="_4fa9a57cb068">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_d90c6d6fa995" name="" type="_aad293bc78" association="_4fa9a57cb068">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_144b2e55660c" name="" memberEnd="_df30e652830d _111369c1ef3e">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_df30e652830d" name="" type="_aad293bc78" association="_144b2e55660c">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_111369c1ef3e" name="" type="_c7fb5579da" association="_144b2e55660c">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_b207287d6fc6" name="" memberEnd="_b0f1f9426cfa _d275e7c0d81d">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_b0f1f9426cfa" name="" type="_ff44a6cce5" association="_b207287d6fc6">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_d275e7c0d81d" name="" type="_aad293bc78" association="_b207287d6fc6">
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_f41988d626c1" name="" memberEnd="_ed8431c3ca98 _0b7aac4c606b">
+        <ownedEnd xmi:type="uml:Property" xmi:id="_ed8431c3ca98" name="" type="_56236d5651" association="_f41988d626c1">
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="_0b7aac4c606b" name="" type="_583b5d06dc" association="_f41988d626c1">
+        </ownedEnd>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="_prim_bool" name="bool"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="_prim_boolean" name="boolean"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="_prim_int" name="int"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="_prim_String" name="String"/>
+  </uml:Model>
+</xmi:XMI>
