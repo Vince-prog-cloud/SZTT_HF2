@@ -9,7 +9,6 @@ public abstract class User {
         this.name = name;
     }
 
-    // Getterek: getId(), getName()
     public int getId() { return id; }
     public String getName() { return name; }
 }

@@ -12,7 +12,15 @@ import java.util.List;
 public class DataValidator {
 
     public void validate(ShelterData data) {
-        // TODO: hívja meg az alábbi ellenőrzéseket, hiba esetén dobjon IllegalArgumentException-t
+        try{
+            validateSectors(data);
+            validateKennels(data);
+            validateAnimals(data);
+            validateHealthRecords(data);
+            validateApplications(data);
+        } catch (IllegalArgumentException e) {
+            throw new RuntimeException("Adatvalidációs hiba: " + e.getMessage(), e);
+        }
     }
 
     private void validateSectors(ShelterData data) {
@@ -96,7 +104,7 @@ public class DataValidator {
             }
         }
     }
-    private void validateApplications(ShelterData data) { /* TODO: létező animalId és adopterId, dátumformátum */
+    private void validateApplications(ShelterData data) {
         List<Application> applicationsList = data.getApplications();
 
         for (Application application : applicationsList) {
