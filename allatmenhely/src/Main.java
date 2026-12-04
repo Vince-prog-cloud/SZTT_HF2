@@ -1,6 +1,5 @@
 import io.DataLoader;
 import io.DataValidator;
-import io.JsonDataLoader;
 import Core.ShelterData;
 import service.AdoptionService;
 import service.AnimalService;
@@ -12,7 +11,7 @@ import java.nio.file.Path;
 public class Main {
     public static void main(String[] args) {
         DataValidator validator = new DataValidator();
-        DataLoader loader = new JsonDataLoader(Path.of("data.json"), validator);
+        DataLoader loader = new DataLoader(Path.of("data.json"), validator);
 
         try {
             ShelterData data = loader.load();

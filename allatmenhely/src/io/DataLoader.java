@@ -1,21 +1,21 @@
-// src/io/JsonDataLoader.java
 package io;
 
-import Core.ShelterData;
+import model.ShelterData;
 import java.nio.file.Path;
 
-public class DataLoader{
+public class DataLoader {
     private final Path filePath;
     private final DataValidator validator;
 
-    public JsonDataLoader(Path filePath, DataValidator validator) {
+    public DataLoader(Path filePath, DataValidator validator) {
         this.filePath = filePath;
         this.validator = validator;
     }
 
-    @Override
     public ShelterData load() {
-        // TODO: JSON beolvasása Gson-nal, majd validator.validate(data) meghívása
+        // TODO: JSON beolvasása a filePath-ról (pl. Gson-nal) ShelterData objektumba
+        // TODO: validator.validate(data) meghívása
+        // TODO: data visszaadása (fájl- vagy validációs hiba esetén kivétel dobása)
         throw new UnsupportedOperationException("TODO");
     }
 }
