@@ -5,7 +5,20 @@ public class Sector {
     private String name;
     private boolean active;
 
-    public Sector(int id, String name, boolean active) { /* TODO */ }
+    public Sector(int id, String name, boolean active) {
+        this.id = id;
+        this.name = name;
+        this.active = active;
+    }
 
-    // Getterek és setterek
+    // Getterek és setterekq
+    public int getId() { 
+        return id;
+    }
+    public String getName() { 
+        return name;
+    }
+    public boolean isActive() { 
+        return active;
+    }
 }

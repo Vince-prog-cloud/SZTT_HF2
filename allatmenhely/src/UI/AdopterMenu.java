@@ -1,4 +1,4 @@
-package ui;
+package UI;
 
 import Core.Adopter;
 import service.AdoptionService;

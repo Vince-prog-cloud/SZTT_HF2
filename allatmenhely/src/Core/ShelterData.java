@@ -11,5 +11,28 @@ public class ShelterData {
     private List<Adopter> adopters;
     private List<Application> applications;
 
-    // Getterek (és üres/paraméteres konstruktor a Gson-hoz és tesztekhez)
+    public List<Sector> getSectors() {
+        return sectors;
+    }
+    public List<Kennel> getKennels() {
+        return kennels;
+    }
+    public List<Caretaker> getCaretakers() {
+        return caretakers;
+    }
+    public List<Animal> getAnimals() {
+        return animals;
+    }
+    public List<HealthRecord> getHealthRecords() {
+        return healthRecords;
+    }
+    public List<Adopter> getAdopters() {
+        return adopters;
+    }
+    public List<Application> getApplications() {
+        return applications;
+    }
+    
+    public ShelterData() {
+    }
 }

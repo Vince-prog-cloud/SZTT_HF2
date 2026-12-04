@@ -1,4 +1,4 @@
-package ui;
+package UI;
 
 import service.InfrastructureService;
 import service.StatisticsService;

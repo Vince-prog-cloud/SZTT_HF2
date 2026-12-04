@@ -1,7 +1,7 @@
 package service;
 
-import model.Application;
-import model.ShelterData;
+import Core.Application;
+import Core.ShelterData;
 import java.time.LocalDate;
 import java.util.List;
 

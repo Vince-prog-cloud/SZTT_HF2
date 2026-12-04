@@ -5,13 +5,13 @@ import service.AdoptionService;
 import service.AnimalService;
 import service.InfrastructureService;
 import service.StatisticsService;
-import ui.ConsoleUI;
+import UI.ConsoleUI;
 import java.nio.file.Path;
 
 public class Main {
     public static void main(String[] args) {
         DataValidator validator = new DataValidator();
-        DataLoader loader = new DataLoader(Path.of("data.json"), validator);
+        DataLoader loader = new DataLoader("test_data.json", validator);
 
         try {
             ShelterData data = loader.load();
