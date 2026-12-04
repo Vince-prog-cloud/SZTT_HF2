@@ -60,14 +60,12 @@ public class AdminMenu implements RoleMenu {
                     case "2":
                         System.out.print("Szektor neve: ");
                         String name = scanner.nextLine().trim();
-                        System.out.print("Típus / leírás: ");
-                        String type = scanner.nextLine().trim();
-                        infrastructureService.addSector(name, type);
+                        infrastructureService.addSector(name);
                         System.out.println("Szektor sikeresen létrehozva.");
                         break;
                     case "3":
                         System.out.print("Törlendő szektor ID: ");
-                        String sectorId = scanner.nextLine().trim();
+                        int sectorId = Integer.parseInt(scanner.nextLine().trim());
                         infrastructureService.removeSector(sectorId);
                         System.out.println("Szektor törölve.");
                         break;
@@ -99,15 +97,15 @@ public class AdminMenu implements RoleMenu {
                         break;
                     case "2":
                         System.out.print("Szektor ID: ");
-                        String sectorId = scanner.nextLine().trim();
-                        System.out.print("Kapacitás: ");
-                        int capacity = Integer.parseInt(scanner.nextLine().trim());
-                        infrastructureService.addKennel(sectorId, capacity);
+                        int sectorId = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.print("Kutya vagy macska: ");
+                        String animalType = scanner.nextLine().trim();
+                        infrastructureService.addKennel(sectorId, animalType, 10);
                         System.out.println("Kennel sikeresen létrehozva.");
                         break;
                     case "3":
                         System.out.print("Törlendő kennel ID: ");
-                        String kennelId = scanner.nextLine().trim();
+                        int kennelId = Integer.parseInt(scanner.nextLine().trim());
                         infrastructureService.removeKennel(kennelId);
                         System.out.println("Kennel törölve.");
                         break;

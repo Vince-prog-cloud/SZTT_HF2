@@ -32,6 +32,10 @@ public class InfrastructureService {
             }
         }
     }
+    public void removeSector(int sectorId) {
+        data.getSectors().removeIf(sector -> sector.getId() == sectorId);
+        data.getKennels().removeIf(kennel -> kennel.getSectorId() == sectorId);
+    }
     public void deactivateSector(int sectorId) {
         for (Sector sector : data.getSectors()) {
             if (sector.getId() == sectorId) {
@@ -66,6 +70,9 @@ public class InfrastructureService {
                 return;
             }
         }
+    }
+    public void removeKennel(int kennelId) {
+        data.getKennels().removeIf(kennel -> kennel.getId() == kennelId);
     }
     public void deactivateKennel(int kennelId) {
         for (Kennel kennel : data.getKennels()) {
