@@ -6,7 +6,6 @@ import service.AnimalService;
 import service.InfrastructureService;
 import service.StatisticsService;
 import UI.ConsoleUI;
-import java.nio.file.Path;
 
 public class Main {
     public static void main(String[] args) {

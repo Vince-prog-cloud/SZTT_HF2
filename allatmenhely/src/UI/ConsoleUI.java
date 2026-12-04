@@ -7,6 +7,8 @@ import service.AdoptionService;
 import service.AnimalService;
 import service.InfrastructureService;
 import service.StatisticsService;
+
+import java.util.List;
 import java.util.Scanner;
 
 public class ConsoleUI {
@@ -29,9 +31,103 @@ public class ConsoleUI {
     }
 
     public void start() {
-        // TODO: szerepkör kiválasztása -> megfelelő RoleMenu példányosítása -> menu.show(scanner)
+        while (true) {
+            System.out.println("\n=== Szerepkör kiválasztása ===");
+            System.out.println("1. Adminisztrátor");
+            System.out.println("2. Gondozó");
+            System.out.println("3. Örökbefogadó");
+            System.out.println("0. Kilépés");
+            System.out.print("Választás: ");
+
+            String input = scanner.nextLine().trim();
+            RoleMenu menu = null;
+
+            switch (input) {
+                case "1":
+                    menu = new AdminMenu(data);
+                    break;
+                case "2":
+                    Caretaker caretaker = selectCaretaker();
+                    if (caretaker != null) {
+                        menu = new CaretakerMenu(data, caretaker);
+                    }
+                    break;
+                case "3":
+                    Adopter adopter = selectAdopter();
+                    if (adopter != null) {
+                        menu = new AdopterMenu(data, adopter);
+                    }
+                    break;
+                case "0":
+                    System.out.println("Kilépés...");
+                    return;
+                default:
+                    System.out.println("Érvénytelen választás.");
+            }
+
+            if (menu != null) {
+                menu.show(scanner);
+            }
+        }
     }
 
-    private Caretaker selectCaretaker() { throw new UnsupportedOperationException("TODO"); }
-    private Adopter selectAdopter() { throw new UnsupportedOperationException("TODO"); }
+    private Caretaker selectCaretaker() {
+        List<Caretaker> caretakers = data.getCaretakers();
+        if (caretakers == null || caretakers.isEmpty()) {
+            System.out.println("Nincs elérhető gondozó.");
+            return null;
+        }
+
+        while (true) {
+            System.out.println("\n--- Gondozó kiválasztása ---");
+            for (int i = 0; i < caretakers.size(); i++) {
+                Caretaker c = caretakers.get(i);
+                System.out.println((i + 1) + ". " + c.getName() + " (ID: " + c.getId() + ")");
+            }
+            System.out.println("0. Vissza");
+            System.out.print("Választás: ");
+
+            try {
+                int choice = Integer.parseInt(scanner.nextLine().trim());
+                if (choice == 0) {
+                    return null;
+                }
+                if (choice >= 1 && choice <= caretakers.size()) {
+                    return caretakers.get(choice - 1);
+                }
+            } catch (NumberFormatException ignored) {
+            }
+            System.out.println("Érvénytelen sorszám.");
+        }
+    }
+
+    private Adopter selectAdopter() {
+        List<Adopter> adopters = data.getAdopters();
+        if (adopters == null || adopters.isEmpty()) {
+            System.out.println("Nincs elérhető örökbefogadó.");
+            return null;
+        }
+
+        while (true) {
+            System.out.println("\n--- Örökbefogadó kiválasztása ---");
+            for (int i = 0; i < adopters.size(); i++) {
+                Adopter a = adopters.get(i);
+                System.out.println((i + 1) + ". " + a.getName() + " (ID: " + a.getId() + ")");
+            }
+            System.out.println("0. Vissza");
+            System.out.print("Választás: ");
+
+            try {
+                int choice = Integer.parseInt(scanner.nextLine().trim());
+                if (choice == 0) {
+                    return null;
+                }
+                if (choice >= 1 && choice <= adopters.size()) {
+                    return adopters.get(choice - 1);
+                }
+            } catch (NumberFormatException ignored) {
+            }
+            System.out.println("Érvénytelen sorszám.");
+        }
+    }
 }
