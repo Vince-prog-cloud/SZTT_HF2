@@ -52,13 +52,13 @@ public class ConsoleUI {
                 case "2":
                     Caretaker caretaker = selectCaretaker();
                     if (caretaker != null) {
-                        menu = new CaretakerMenu(data, caretaker);
+                        //menu = new CaretakerMenu(data, caretaker);
                     }
                     break;
                 case "3":
                     Adopter adopter = selectAdopter();
                     if (adopter != null) {
-                        menu = new AdopterMenu(data, adopter);
+                        //Smenu = new AdopterMenu(data, adopter);
                     }
                     break;
                 case "0":

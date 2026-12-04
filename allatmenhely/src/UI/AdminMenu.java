@@ -135,13 +135,13 @@ public class AdminMenu implements RoleMenu {
             try {
                 switch (choice) {
                     case "1":
-                        System.out.println(statisticsService.getGeneralSummary());
+                        //System.out.println(statisticsService.getGeneralSummary());
                         break;
                     case "2":
-                        System.out.println(statisticsService.getOccupancyStats());
+                        //System.out.println(statisticsService.getOccupancyStats());
                         break;
                     case "3":
-                        System.out.println(statisticsService.getAdoptionStats());
+                        //SSystem.out.println(statisticsService.getAdoptionStats());
                         break;
                     case "0":
                         return;

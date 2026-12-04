@@ -10,7 +10,7 @@ import UI.ConsoleUI;
 public class Main {
     public static void main(String[] args) {
         DataValidator validator = new DataValidator();
-        DataLoader loader = new DataLoader("test_data.json", validator);
+        DataLoader loader = new DataLoader("src/test_data.json", validator);
 
         try {
             ShelterData data = loader.load();
