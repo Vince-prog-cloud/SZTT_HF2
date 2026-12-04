@@ -12,13 +12,67 @@ public class InfrastructureService {
         this.data = data;
     }
 
-    public List<Sector> getAllSectors() { throw new UnsupportedOperationException("TODO"); }
-    public Sector addSector(String name) { throw new UnsupportedOperationException("TODO"); }
-    public void updateSector(int sectorId, String newName) { /* TODO */ }
-    public void deactivateSector(int sectorId) { /* TODO: ellenőrizni, hogy nincs-e benne aktív kennel */ }
+    public List<Sector> getAllSectors() {
+        return data.getSectors();
+    }
+    public Sector addSector(String name) {
+        int newId = data.getSectors().stream()
+                .mapToInt(Sector::getId)
+                .max()
+                .orElse(0) + 1;
+        Sector newSector = new Sector(newId, name, true);
+        data.getSectors().add(newSector);
+        return newSector;
+    }
+    public void updateSector(int sectorId, String newName) {
+        for (Sector sector : data.getSectors()) {
+            if (sector.getId() == sectorId) {
+                sector.setName(newName);
+                return;
+            }
+        }
+    }
+    public void deactivateSector(int sectorId) {
+        for (Sector sector : data.getSectors()) {
+            if (sector.getId() == sectorId) {
+                sector.setActive(false);
+                for (Kennel kennel : data.getKennels()) {
+                    if (kennel.getSectorId() == sectorId) {
+                        kennel.setActive(false);
+                    }
+                }
+                return;
+            }
+        }
+     }
 
-    public List<Kennel> getAllKennels() { throw new UnsupportedOperationException("TODO"); }
-    public Kennel addKennel(int sectorId, String animalType, int capacity) { /* TODO: max 10 kennel/szektor */ throw new UnsupportedOperationException("TODO"); }
-    public void updateKennel(int kennelId, String animalType, int capacity) { /* TODO */ }
-    public void deactivateKennel(int kennelId) { /* TODO */ }
+    public List<Kennel> getAllKennels() {
+        return data.getKennels();
+    }
+    public Kennel addKennel(int sectorId, String animalType, int capacity) {
+        int newId = data.getKennels().stream()
+                .mapToInt(Kennel::getId)
+                .max()
+                .orElse(0) + 1;
+        Kennel newKennel = new Kennel(newId, sectorId, animalType, capacity, true);
+        data.getKennels().add(newKennel);
+        return newKennel;
+     }
+    public void updateKennel(int kennelId, String animalType, int capacity) {
+        for (Kennel kennel : data.getKennels()) {
+            if (kennel.getId() == kennelId) {
+                kennel.setAnimalType(animalType);
+                kennel.setCapacity(capacity);
+                return;
+            }
+        }
+    }
+    public void deactivateKennel(int kennelId) {
+        for (Kennel kennel : data.getKennels()) {
+            if (kennel.getId() == kennelId) {
+                kennel.setActive(false);
+                return;
+            }
+        }
+    }
 }

@@ -20,4 +20,9 @@ public class Kennel {
     public String getAnimalType() { return animalType; }
     public int getCapacity() { return capacity; }
     public boolean isActive() { return active; }
+
+    public void setSectorId(int sectorId) { this.sectorId = sectorId; }
+    public void setAnimalType(String animalType) { this.animalType = animalType; }
+    public void setCapacity(int capacity) { this.capacity = capacity; }
+    public void setActive(boolean active) { this.active = active; }
 }

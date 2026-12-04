@@ -3,6 +3,9 @@ package UI;
 import Core.Adopter;
 import Core.Caretaker;
 import Core.ShelterData;
+import UI.AdminMenu;
+import UI.CaretakerMenu;
+import UI.AdopterMenu;
 import service.AdoptionService;
 import service.AnimalService;
 import service.InfrastructureService;
@@ -44,7 +47,7 @@ public class ConsoleUI {
 
             switch (input) {
                 case "1":
-                    menu = new AdminMenu(data);
+                    menu = new AdminMenu(infrastructureService, statisticsService);
                     break;
                 case "2":
                     Caretaker caretaker = selectCaretaker();
