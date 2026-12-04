@@ -7,7 +7,18 @@ public class HealthRecord {
     private String type;        // pl. "általános vizsgálat", "oltás"
     private String performedBy;
 
-    public HealthRecord(int id, int animalId, String date, String type, String performedBy) { /* TODO */ }
+    public HealthRecord(int id, int animalId, String date, String type, String performedBy) { 
+        this.id = id;
+        this.animalId = animalId;
+        this.date = date;
+        this.type = type;
+        this.performedBy = performedBy;
+    }
 
     // Csak getterek (a korábbi bejegyzések nem módosíthatók)
+    public int getId() { return id; }
+    public int getAnimalId() { return animalId; }
+    public String getDate() { return date; }
+    public String getType() { return type; }
+    public String getPerformedBy() { return performedBy; }
 }

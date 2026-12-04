@@ -10,4 +10,6 @@ public abstract class User {
     }
 
     // Getterek: getId(), getName()
+    public int getId() { return id; }
+    public String getName() { return name; }
 }

@@ -5,9 +5,19 @@ public class Application {
     private int animalId;
     private int adopterId;
     private String applicationDate;
-    private String status; // "elbírálás alatt", "elfogadott", "elutasított"
+    private STATUS status; // "elbírálás alatt", "elfogadott", "elutasított"
 
-    public Application(int id, int animalId, int adopterId, String applicationDate, String status) { /* TODO */ }
+    public Application(int id, int animalId, int adopterId, String applicationDate, STATUS status) { 
+        this.id = id;
+        this.animalId = animalId;
+        this.adopterId = adopterId;
+        this.applicationDate = applicationDate;
+        this.status = status;
+    }
 
-    // Getterek és setterek
+    public int getId() { return id; }
+    public int getAnimalId() { return animalId; }
+    public int getAdopterId() { return adopterId; }
+    public String getApplicationDate() { return applicationDate; }
+    public STATUS getStatus() { return status; }
 }

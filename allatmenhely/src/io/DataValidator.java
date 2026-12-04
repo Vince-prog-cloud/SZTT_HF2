@@ -4,6 +4,9 @@ import Core.ShelterData;
 import Core.Sector;
 import Core.Kennel;
 import Core.Animal;
+import Core.HealthRecord;
+import Core.Application;
+import Core.Adopter;
 import java.util.List;
 
 public class DataValidator {
@@ -12,7 +15,7 @@ public class DataValidator {
         // TODO: hívja meg az alábbi ellenőrzéseket, hiba esetén dobjon IllegalArgumentException-t
     }
 
-    private void validateSectors(ShelterData data) { /* TODO: egyedi ID, nem üres név */
+    private void validateSectors(ShelterData data) {
         List<Sector> sectorsList = data.getSectors();
 
         if (sectorsList == null) {
@@ -52,7 +55,7 @@ public class DataValidator {
             }
         }
     }
-    private void validateAnimals(ShelterData data) { /* TODO: létező és aktív kennelId, faj egyezés, kennel kapacitás, dátumformátum */
+    private void validateAnimals(ShelterData data) {
         List<Kennel> kennelsList = data.getKennels();
         List<Animal> animalsList = data.getAnimals();
 
@@ -74,6 +77,54 @@ public class DataValidator {
             }
         }
      }
-    private void validateHealthRecords(ShelterData data) { /* TODO: létező animalId, dátumformátum */ }
-    private void validateApplications(ShelterData data) { /* TODO: létező animalId és adopterId, dátumformátum */ }
+    private void validateHealthRecords(ShelterData data) {
+        List<HealthRecord> healthRecordsList = data.getHealthRecords();
+
+        for (HealthRecord record : healthRecordsList) {
+            boolean animalExists = false;
+            for (Animal animal : data.getAnimals()) {
+                if (record.getAnimalId() == animal.getId()) {
+                    animalExists = true;
+                    break;
+                }
+            }
+            if (!record.getDate().matches("\\d{4}-\\d{2}-\\d{2}")) {
+                throw new IllegalArgumentException("Health record with invalid date format: " + record.getId());
+            }
+            if (!animalExists) {
+                throw new IllegalArgumentException("Health record with non-existent animal ID: " + record.getId());
+            }
+        }
+    }
+    private void validateApplications(ShelterData data) { /* TODO: létező animalId és adopterId, dátumformátum */
+        List<Application> applicationsList = data.getApplications();
+
+        for (Application application : applicationsList) {
+            boolean animalExists = false;
+            for (Animal animal : data.getAnimals()) {
+                if (application.getAnimalId() == animal.getId()) {
+                    animalExists = true;
+                    break;
+                }
+            }
+            if (!animalExists) {
+                throw new IllegalArgumentException("Application with non-existent animal ID: " + application.getId());
+            }
+
+            boolean adopterExists = false;
+            for (Adopter adopter : data.getAdopters()) {
+                if (application.getAdopterId() == adopter.getId()) {
+                    adopterExists = true;
+                    break;
+                }
+            }
+            if (!adopterExists) {
+                throw new IllegalArgumentException("Application with non-existent adopter ID: " + application.getId());
+            }
+
+            if (!application.getApplicationDate().matches("\\d{4}-\\d{2}-\\d{2}")) {
+                throw new IllegalArgumentException("Application with invalid date format: " + application.getId());
+            }
+        }
+    }
 }

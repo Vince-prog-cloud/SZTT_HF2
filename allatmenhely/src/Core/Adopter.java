@@ -10,5 +10,8 @@ public class Adopter extends User {
         this.phone = phone;
     }
 
-    // Csak getterek (futás közben nem módosítható): getEmail(), getPhone()
+    public int getId() { return super.getId(); }
+    public String getName() { return super.getName(); }
+    public String getEmail() { return email; }
+    public String getPhone() { return phone; }
 }
