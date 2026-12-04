@@ -3,6 +3,8 @@ package io;
 import Core.ShelterData;
 import Core.Sector;
 import Core.Kennel;
+import Core.Animal;
+import java.util.List;
 
 public class DataValidator {
 
@@ -11,7 +13,7 @@ public class DataValidator {
     }
 
     private void validateSectors(ShelterData data) { /* TODO: egyedi ID, nem üres név */
-        java.util.List<Sector> sectorsList = data.getSectors();
+        List<Sector> sectorsList = data.getSectors();
 
         if (sectorsList == null) {
             throw new IllegalArgumentException("Sectors list is null");
@@ -29,7 +31,7 @@ public class DataValidator {
     }
 
     private void validateKennels(ShelterData data) {
-        java.util.List<Core.Kennel> kennelsList = data.getKennels();
+        List<Kennel> kennelsList = data.getKennels();
 
         for (Kennel kennel : kennelsList) {
             boolean sectorExists = false;
@@ -50,7 +52,28 @@ public class DataValidator {
             }
         }
     }
-    private void validateAnimals(ShelterData data) { /* TODO: létező és aktív kennelId, faj egyezés, kennel kapacitás, dátumformátum */ }
+    private void validateAnimals(ShelterData data) { /* TODO: létező és aktív kennelId, faj egyezés, kennel kapacitás, dátumformátum */
+        List<Kennel> kennelsList = data.getKennels();
+        List<Animal> animalsList = data.getAnimals();
+
+        for (Animal animal : animalsList) {
+            if (animal.getKennelId() != null) {
+                boolean kennelExists = false;
+                for (Kennel kennel : kennelsList) {
+                    if (animal.getKennelId().equals(kennel.getId())) {
+                        kennelExists = true;
+                        if (!kennel.isActive()) {
+                            throw new IllegalArgumentException("Animal assigned to inactive kennel: " + animal.getId());
+                        }
+                        break;
+                    }
+                }
+                if (!kennelExists) {
+                    throw new IllegalArgumentException("Animal assigned to non-existent kennel: " + animal.getId());
+                }
+            }
+        }
+     }
     private void validateHealthRecords(ShelterData data) { /* TODO: létező animalId, dátumformátum */ }
     private void validateApplications(ShelterData data) { /* TODO: létező animalId és adopterId, dátumformátum */ }
 }

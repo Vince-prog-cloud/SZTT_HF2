@@ -15,7 +15,6 @@ public class Kennel {
         this.active = active;
     }
 
-    // Getterek és setterek
     public int getId() { return id; }
     public int getSectorId() { return sectorId; }
     public String getAnimalType() { return animalType; }
