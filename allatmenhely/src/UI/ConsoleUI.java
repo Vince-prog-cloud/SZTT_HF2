@@ -64,7 +64,7 @@ public class ConsoleUI {
                 case "3":
                     Adopter adopter = selectAdopter();
                     if (adopter != null) {
-                        //menu = new AdopterMenu(data, adopter);
+                        menu = new AdopterMenu(adopter, animalService, adoptionService);
                     }
                     break;
                 case "0":
