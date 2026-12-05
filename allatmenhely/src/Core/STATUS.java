@@ -2,6 +2,6 @@ package Core;
 
 public enum STATUS {
     ELBIRALAS_ALATT,
-    EFLOGADVA,
+    ELFOGADVA,
     ELUTASITVA
 }

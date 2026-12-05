@@ -135,6 +135,66 @@ public class CaretakerMenu implements RoleMenu {
             }
         }
     }
-    private void handleApplications(Scanner scanner) { /* TODO */ }
-    private void handleProbation(Scanner scanner) { /* TODO */ }
+    private void handleApplications(Scanner scanner) {
+        while (true) {
+            System.out.println("\n--- Örökbefogadási kérelmek kezelése ---");
+            System.out.println("1. Kérelmek listázása");
+            System.out.println("2. Kérelem elfogadása/elutasítása");
+            System.out.println("0. Vissza");
+            System.out.print("Választás: ");
+
+            String choice = scanner.nextLine().trim();
+            try {
+                switch (choice) {
+                    case "1":
+                        adoptionService.getAllApplications().forEach(System.out::println);
+                        break;
+                    case "2":
+                        System.out.print("Kérelem ID: ");
+                        int applicationId = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.print("Elfogadás (true/false): ");
+                        boolean accepted = Boolean.parseBoolean(scanner.nextLine().trim());
+                        adoptionService.reviewApplication(applicationId, accepted);
+                        break;
+                    case "0":
+                        return;
+                    default:
+                        System.out.println("Érvénytelen választás.");
+                }
+            } catch (Exception e) {
+                System.out.println("Hiba: " + e.getMessage());
+            }
+        }
+    }
+    private void handleProbation(Scanner scanner) {
+        while (true) {
+            System.out.println("\n--- Próbaidő kezelése ---");
+            System.out.println("1. Próbaidőre helyezett állatok listázása");
+            System.out.println("2. Próbaidő lezárása");
+            System.out.println("0. Vissza");
+            System.out.print("Választás: ");
+
+            String choice = scanner.nextLine().trim();
+            try {
+                switch (choice) {
+                    case "1":
+                        animalService.getAnimalsOnProbation().forEach(System.out::println);
+                        break;
+                    case "2":
+                        System.out.print("Állat ID: ");
+                        int animalId = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.print("Próbaidő sikeres volt? (true/false): ");
+                        boolean successful = Boolean.parseBoolean(scanner.nextLine().trim());
+                        animalService.endProbation(animalId, successful);
+                        break;
+                    case "0":
+                        return;
+                    default:
+                        System.out.println("Érvénytelen választás.");
+                }
+            } catch (Exception e) {
+                System.out.println("Hiba: " + e.getMessage());
+            }
+        }
+    }
 }

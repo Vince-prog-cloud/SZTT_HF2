@@ -55,7 +55,7 @@ public class ConsoleUI {
                 case "2":
                     Caretaker caretaker = selectCaretaker();
                     if (caretaker != null) {
-                        menu = new CaretakerMenu(caretaker, animalService, adoptionService);
+                        menu = new CaretakerMenu(caretaker, animalService, adoptionService, healthRecordService);
                     }
                     break;
                 case "3":
