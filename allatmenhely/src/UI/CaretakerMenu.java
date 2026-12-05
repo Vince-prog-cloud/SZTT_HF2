@@ -29,6 +29,7 @@ public class CaretakerMenu implements RoleMenu {
             System.out.println("1. Állatok kezelése");
             System.out.println("2. Egészségügyi rekordok kezelése");
             System.out.println("3. Örökbefogadási kérelmek kezelése");
+            System.out.println("4. Próbaidő kezelése");
             System.out.println("0. Vissza");
             System.out.print("Választás: ");
 
@@ -42,6 +43,9 @@ public class CaretakerMenu implements RoleMenu {
                     break;
                 case "3":
                     handleApplications(scanner);
+                    break;
+                case "4":
+                    handleProbation(scanner);
                     break;
                 case "0":
                     return;
@@ -79,13 +83,11 @@ public class CaretakerMenu implements RoleMenu {
                         String gender = scanner.nextLine().trim();
                         System.out.print("Bekerülés dátuma (YYYY-MM-DD): ");
                         String intakeDate = scanner.nextLine().trim();
-                        System.out.print("Státusz: ");
-                        String status = scanner.nextLine().trim();
                         System.out.print("Kiválasztott kennel ID: ");
                         String kennelIdInput = scanner.nextLine().trim();
                         Integer kennelId = kennelIdInput.isEmpty() ? null : Integer.parseInt(kennelIdInput);
 
-                        animalService.addAnimal(name, species, breed, age, gender, intakeDate, status, kennelId);
+                        animalService.addAnimal(name, species, breed, age, gender, intakeDate, kennelId);
                         break;
                     case "3":
                         System.out.print("Áthelyezendő állat ID: ");

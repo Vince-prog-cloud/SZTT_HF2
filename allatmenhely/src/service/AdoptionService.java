@@ -5,6 +5,7 @@ import Core.Animal;
 import Core.Application;
 import Core.ShelterData;
 import Core.STATUS;
+import Core.STATUS_ANIMAL;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -42,7 +43,7 @@ public class AdoptionService {
         if (animal == null) {
             throw new IllegalArgumentException("Nem létező állat azonosító: " + animalId);
         }
-        if (!"örökbefogadható".equalsIgnoreCase(animal.getStatus())) {
+        if (!STATUS_ANIMAL.OROKBEFOGADHATO.equals(animal.getStatus())) {
             throw new IllegalArgumentException("Ez az állat jelenleg nem örökbefogadható.");
         }
 
@@ -78,12 +79,12 @@ public class AdoptionService {
             if (animal == null) {
                 throw new IllegalArgumentException("A jelentkezéshez tartozó állat nem található.");
             }
-            if (!"örökbefogadható".equalsIgnoreCase(animal.getStatus())) {
+            if (!STATUS_ANIMAL.OROKBEFOGADHATO.equals(animal.getStatus())) {
                 throw new IllegalArgumentException("Az állat jelenleg nem örökbefogadható státuszú.");
             }
 
             app.setStatus(STATUS.ELFOGADVA);
-            animal.setStatus("próbaidőn");
+            animal.setStatus(STATUS_ANIMAL.PROBAIDON);
             animal.setKennelId(null);
         } else {
             app.setStatus(STATUS.ELUTASITVA);
@@ -95,7 +96,7 @@ public class AdoptionService {
         if (animal == null) {
             throw new IllegalArgumentException("Nem létező állat azonosító: " + animalId);
         }
-        if (!"próbaidőn".equalsIgnoreCase(animal.getStatus())) {
+        if (!STATUS_ANIMAL.PROBAIDON.equals(animal.getStatus())) {
             throw new IllegalArgumentException("Ez az állat jelenleg nincs próbaidőn.");
         }
 
@@ -103,7 +104,7 @@ public class AdoptionService {
             if (adoptionDate == null) {
                 throw new IllegalArgumentException("Az örökbefogadás dátuma kötelező.");
             }
-            animal.setStatus("örökbe fogadott");
+            animal.setStatus(STATUS_ANIMAL.OROKBEFOGADOTT);
             animal.setAdoptionDate(adoptionDate.toString());
             animal.setKennelId(null);
         } else {
@@ -111,7 +112,7 @@ public class AdoptionService {
                 throw new IllegalArgumentException("Sikertelen próbaidő esetén meg kell adni egy kennelt.");
             }
             animalService.placeAnimalInKennel(animalId, returnKennelId);
-            animal.setStatus("örökbefogadható");
+            animal.setStatus(STATUS_ANIMAL.OROKBEFOGADHATO);
         }
     }
 

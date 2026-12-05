@@ -2,6 +2,7 @@ package service;
 
 import Core.Animal;
 import Core.ShelterData;
+import Core.STATUS_ANIMAL;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +19,7 @@ public class ProbationService {
     public List<Animal> getAnimalsOnProbation() {
         List<Animal> result = new ArrayList<>();
         for (Animal animal : data.getAnimals()) {
-            if ("próbaidőn".equalsIgnoreCase(animal.getStatus())) {
+            if (STATUS_ANIMAL.PROBAIDON.equals(animal.getStatus())) {
                 result.add(animal);
             }
         }
@@ -34,7 +35,7 @@ public class ProbationService {
         if (animal == null) {
             throw new IllegalArgumentException("Nem létező állat azonosító: " + animalId);
         }
-        if (!"próbaidőn".equalsIgnoreCase(animal.getStatus())) {
+        if (!STATUS_ANIMAL.PROBAIDON.equals(animal.getStatus())) {
             throw new IllegalArgumentException("Ez az állat jelenleg nincs próbaidőn.");
         }
 
@@ -42,7 +43,7 @@ public class ProbationService {
             if (adoptionDate == null) {
                 throw new IllegalArgumentException("Az örökbefogadás dátuma kötelező.");
             }
-            animal.setStatus("örökbe fogadott");
+            animal.setStatus(STATUS_ANIMAL.OROKBEFOGADOTT);
             animal.setAdoptionDate(adoptionDate.toString());
             animal.setKennelId(null);
         } else {
@@ -50,7 +51,7 @@ public class ProbationService {
                 throw new IllegalArgumentException("Sikertelen próbaidő esetén meg kell adni egy kennelt.");
             }
             animalService.placeAnimalInKennel(animalId, returnKennelId);
-            animal.setStatus("örökbefogadható");
+            animal.setStatus(STATUS_ANIMAL.OROKBEFOGADHATO);
         }
     }
 }

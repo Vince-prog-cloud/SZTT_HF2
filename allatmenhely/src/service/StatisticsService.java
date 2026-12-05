@@ -2,6 +2,7 @@ package service;
 
 import Core.Animal;
 import Core.ShelterData;
+import Core.STATUS_ANIMAL;
 import java.time.LocalDate;
 
 public class StatisticsService {
@@ -45,7 +46,7 @@ public class StatisticsService {
         int cats = 0;
 
         for (Animal animal : data.getAnimals()) {
-            if (!"örökbe fogadott".equalsIgnoreCase(animal.getStatus())) continue;
+            if (!STATUS_ANIMAL.OROKBEFOGADOTT.equals(animal.getStatus())) continue;
             if (animal.getAdoptionDate() == null || animal.getAdoptionDate().isBlank()) continue;
 
             LocalDate adoptionDate = LocalDate.parse(animal.getAdoptionDate());

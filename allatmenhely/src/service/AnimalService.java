@@ -3,6 +3,7 @@ package service;
 import Core.Animal;
 import Core.Kennel;
 import Core.ShelterData;
+import Core.STATUS_ANIMAL;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +39,7 @@ public class AnimalService {
     }
 
     public Animal addAnimal(String name, String species, String breed, int age,
-                            String gender, String intakeDate, String status, Integer kennelId) {
+                            String gender, String intakeDate, Integer kennelId) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Az állat neve nem lehet üres.");
         }
@@ -59,10 +60,6 @@ public class AnimalService {
         }
         LocalDate.parse(intakeDate);
 
-        if (status == null || !VALID_STATUSES.contains(status.toLowerCase())) {
-            throw new IllegalArgumentException("Érvénytelen státusz.");
-        }
-
         if (kennelId != null) {
             validateKennelPlacement(species, kennelId, null);
         }
@@ -75,12 +72,12 @@ public class AnimalService {
         }
 
         Animal animal = new Animal(maxId + 1, name, species.toLowerCase(), breed, age,
-                gender, intakeDate, status.toLowerCase(), kennelId, null);
+                gender, intakeDate, kennelId, null);
         data.getAnimals().add(animal);
         return animal;
     }
 
-    public void updateAnimal(int animalId, String name, String breed, int age, String status) {
+    public void updateAnimal(int animalId, String name, String breed, int age, STATUS_ANIMAL status) {
         Animal animal = requireAnimal(animalId);
 
         if (name == null || name.isBlank()) {
@@ -92,14 +89,14 @@ public class AnimalService {
         if (age < 0) {
             throw new IllegalArgumentException("Az életkor nem lehet negatív.");
         }
-        if (status == null || !VALID_STATUSES.contains(status.toLowerCase())) {
+        if (status == null || !VALID_STATUSES.contains(status)) {
             throw new IllegalArgumentException("Érvénytelen státusz.");
         }
 
         animal.setName(name);
         animal.setBreed(breed);
         animal.setAge(age);
-        animal.setStatus(status.toLowerCase());
+        animal.setStatus(status);
     }
 
     public void placeAnimalInKennel(int animalId, int kennelId) {
