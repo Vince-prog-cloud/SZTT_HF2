@@ -1,15 +1,16 @@
 package Core;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ShelterData {
-    private List<Sector> sectors;
-    private List<Kennel> kennels;
-    private List<Caretaker> caretakers;
-    private List<Animal> animals;
-    private List<HealthRecord> healthRecords;
-    private List<Adopter> adopters;
-    private List<Application> applications;
+    private List<Sector> sectors = new ArrayList<>();
+    private List<Kennel> kennels = new ArrayList<>();
+    private List<Caretaker> caretakers = new ArrayList<>();
+    private List<Animal> animals = new ArrayList<>();
+    private List<HealthRecord> healthRecords = new ArrayList<>();
+    private List<Adopter> adopters = new ArrayList<>();
+    private List<Application> applications = new ArrayList<>();
 
     public List<Sector> getSectors() {
         return sectors;
