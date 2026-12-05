@@ -7,6 +7,7 @@ import Core.ShelterData;
 import Core.STATUS;
 import Core.STATUS_ANIMAL;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class AdoptionService {
@@ -114,6 +115,76 @@ public class AdoptionService {
             animalService.placeAnimalInKennel(animalId, returnKennelId);
             animal.setStatus(STATUS_ANIMAL.OROKBEFOGADHATO);
         }
+    }
+
+    // ===== Örökbefogadói funkciók =====
+
+    /** Az örökbefogadható státuszú állatok listája. */
+    public List<Animal> getAdoptableAnimals() {
+        List<Animal> result = new ArrayList<>();
+        for (Animal animal : data.getAnimals()) {
+            if (STATUS_ANIMAL.OROKBEFOGADHATO.equals(animal.getStatus())) {
+                result.add(animal);
+            }
+        }
+        return result;
+    }
+
+    /** Keresés faj alapján (pl. "kutya", "macska"), kis-/nagybetű nem számít. */
+    public List<Animal> searchBySpecies(String species) {
+        if (species == null || species.isBlank()) {
+            throw new IllegalArgumentException("A faj megadása kötelező.");
+        }
+        List<Animal> result = new ArrayList<>();
+        for (Animal animal : getAdoptableAnimals()) {
+            if (animal.getSpecies() != null && animal.getSpecies().equalsIgnoreCase(species.trim())) {
+                result.add(animal);
+            }
+        }
+        return result;
+    }
+
+    /** Keresés név alapján (részszóra is talál). */
+    public List<Animal> searchByName(String namePart) {
+        if (namePart == null || namePart.isBlank()) {
+            throw new IllegalArgumentException("A név megadása kötelező.");
+        }
+        String needle = namePart.trim().toLowerCase();
+        List<Animal> result = new ArrayList<>();
+        for (Animal animal : getAdoptableAnimals()) {
+            if (animal.getName() != null && animal.getName().toLowerCase().contains(needle)) {
+                result.add(animal);
+            }
+        }
+        return result;
+    }
+
+    /** Keresés becsült életkor alapján, zárt intervallumban [minAge, maxAge]. */
+    public List<Animal> searchByAge(int minAge, int maxAge) {
+        if (minAge < 0 || maxAge < 0) {
+            throw new IllegalArgumentException("Az életkor nem lehet negatív.");
+        }
+        if (minAge > maxAge) {
+            throw new IllegalArgumentException("A minimum életkor nem lehet nagyobb a maximumnál.");
+        }
+        List<Animal> result = new ArrayList<>();
+        for (Animal animal : getAdoptableAnimals()) {
+            if (animal.getAge() >= minAge && animal.getAge() <= maxAge) {
+                result.add(animal);
+            }
+        }
+        return result;
+    }
+
+    /** Egy örökbefogadó saját jelentkezései. */
+    public List<Application> getApplicationsByAdopter(int adopterId) {
+        List<Application> result = new ArrayList<>();
+        for (Application app : data.getApplications()) {
+            if (app.getAdopterId() == adopterId) {
+                result.add(app);
+            }
+        }
+        return result;
     }
 
     private boolean adopterExists(int adopterId) {
