@@ -125,29 +125,33 @@ public class AdminMenu implements RoleMenu {
     private void handleStatistics(Scanner scanner) {
         while (true) {
             System.out.println("\n--- Statisztikák ---");
-            System.out.println("1. Általános menhelyi összesítő");
-            System.out.println("2. Férőhelyek és kihasználtság");
-            System.out.println("3. Örökbefogadási statisztikák");
+            System.out.println("1. Befogadott állatok statisztikák");
+            System.out.println("2. Örökbefogadott állatok statisztikái");
             System.out.println("0. Vissza");
             System.out.print("Választás: ");
 
             String choice = scanner.nextLine().trim();
+            if (choice.equals("0")) {
+                return;
+            }
+            if (!choice.equals("1") && !choice.equals("2")) {
+                System.out.println("Érvénytelen választás.");
+                continue;
+            }
+
+            System.out.print("Kérem adja meg a kezdő dátumot (YYYY-MM-DD): ");
+            String fromDate = scanner.nextLine().trim();
+            System.out.print("Kérem adja meg a záró dátumot (YYYY-MM-DD): ");
+            String toDate = scanner.nextLine().trim();
+
             try {
-                switch (choice) {
-                    case "1":
-                        //System.out.println(statisticsService.getGeneralSummary());
-                        break;
-                    case "2":
-                        //System.out.println(statisticsService.getOccupancyStats());
-                        break;
-                    case "3":
-                        //SSystem.out.println(statisticsService.getAdoptionStats());
-                        break;
-                    case "0":
-                        return;
-                    default:
-                        System.out.println("Érvénytelen választás.");
+                if (choice.equals("1")) {
+                    System.out.println(statisticsService.getIncomingStat(fromDate, toDate));
+                } else {
+                    System.out.println(statisticsService.getAdoptedStats(fromDate, toDate));
                 }
+            } catch (java.time.format.DateTimeParseException e) {
+                System.out.println("Hiba: Érvénytelen dátumformátum (helyes: YYYY-MM-DD).");
             } catch (Exception e) {
                 System.out.println("Hiba: " + e.getMessage());
             }
