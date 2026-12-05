@@ -5,6 +5,7 @@ import service.AdoptionService;
 import service.AnimalService;
 import service.InfrastructureService;
 import service.StatisticsService;
+import service.HealthRecordService;
 import UI.ConsoleUI;
 
 public class Main {
@@ -19,8 +20,9 @@ public class Main {
             AnimalService animalService = new AnimalService(data);
             AdoptionService adoptionService = new AdoptionService(data, animalService);
             StatisticsService statisticsService = new StatisticsService(data);
+            HealthRecordService healthRecordService = new HealthRecordService(data);
 
-            ConsoleUI ui = new ConsoleUI(data, infrastructureService, animalService, adoptionService, statisticsService);
+            ConsoleUI ui = new ConsoleUI(data, infrastructureService, animalService, adoptionService, statisticsService, healthRecordService);
             ui.start();
         } catch (Exception e) {
             System.err.println("Hiba az indítás során: " + e.getMessage());

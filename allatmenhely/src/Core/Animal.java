@@ -36,4 +36,14 @@ public class Animal {
     public String getStatus() { return status; }
     public Integer getKennelId() { return kennelId; }
     public String getAdoptionDate() { return adoptionDate; }
+
+    public void setName(String name) { this.name = name; }
+    public void setBreed(String breed) { this.breed = breed; }
+    public void setAge(int age) { this.age = age; }
+    public void setStatus(String status) { this.status = status; }
+    public void setKennelId(Integer kennelId) { this.kennelId = kennelId; }
+    public void setAdoptionDate(String adoptionDate) { this.adoptionDate = adoptionDate; }
+    public void setIntakeDate(String intakeDate) { this.intakeDate = intakeDate; }
+    public void setSpecies(String species) { this.species = species; }
+    public void setGender(String gender) { this.gender = gender; }
 }
