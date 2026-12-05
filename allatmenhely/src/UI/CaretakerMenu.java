@@ -4,6 +4,7 @@ import Core.Caretaker;
 import service.AdoptionService;
 import service.AnimalService;
 import service.HealthRecordService;
+import service.ProbationService;
 import java.util.Scanner;
 
 public class CaretakerMenu implements RoleMenu {
@@ -11,12 +12,14 @@ public class CaretakerMenu implements RoleMenu {
     private final AnimalService animalService;
     private final AdoptionService adoptionService;
     private final HealthRecordService healthRecordService;
+    private final ProbationService probationService;
 
-    public CaretakerMenu(Caretaker currentCaretaker, AnimalService animalService, AdoptionService adoptionService, HealthRecordService healthRecordService) {
+    public CaretakerMenu(Caretaker currentCaretaker, AnimalService animalService, AdoptionService adoptionService, HealthRecordService healthRecordService, ProbationService probationService) {
         this.currentCaretaker = currentCaretaker;
         this.animalService = animalService;
         this.adoptionService = adoptionService;
         this.healthRecordService = healthRecordService;
+        this.probationService = probationService;
     }
 
     @Override
@@ -178,14 +181,17 @@ public class CaretakerMenu implements RoleMenu {
             try {
                 switch (choice) {
                     case "1":
-                        animalService.getAnimalsOnProbation().forEach(System.out::println);
+                        probationService.getAnimalsOnProbation().forEach(System.out::println);
                         break;
                     case "2":
                         System.out.print("Állat ID: ");
                         int animalId = Integer.parseInt(scanner.nextLine().trim());
                         System.out.print("Próbaidő sikeres volt? (true/false): ");
                         boolean successful = Boolean.parseBoolean(scanner.nextLine().trim());
-                        animalService.endProbation(animalId, successful);
+                        System.out.print("Visszahelyezendő kennel ID (ha sikertelen): ");
+                        String returnKennelIdStr = scanner.nextLine().trim();
+                        int returnKennelId = returnKennelIdStr.isEmpty() ? 0 : Integer.parseInt(returnKennelIdStr);
+                        probationService.endProbation(animalId, successful, returnKennelId);
                         break;
                     case "0":
                         return;

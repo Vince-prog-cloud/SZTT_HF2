@@ -11,6 +11,7 @@ import service.AnimalService;
 import service.InfrastructureService;
 import service.StatisticsService;
 import service.HealthRecordService;
+import service.ProbationService;
 
 import java.util.List;
 import java.util.Scanner;
@@ -22,17 +23,19 @@ public class ConsoleUI {
     private final AdoptionService adoptionService;
     private final StatisticsService statisticsService;
     private final HealthRecordService healthRecordService;
+    private final ProbationService probationService;
     private final Scanner scanner;
 
     public ConsoleUI(ShelterData data, InfrastructureService infrastructureService,
                      AnimalService animalService, AdoptionService adoptionService,
-                     StatisticsService statisticsService, HealthRecordService healthRecordService) {
+                     StatisticsService statisticsService, HealthRecordService healthRecordService, ProbationService probationService) {
         this.data = data;
         this.infrastructureService = infrastructureService;
         this.animalService = animalService;
         this.adoptionService = adoptionService;
         this.statisticsService = statisticsService;
         this.healthRecordService = healthRecordService;
+        this.probationService = probationService;
         this.scanner = new Scanner(System.in);
     }
 
@@ -55,7 +58,7 @@ public class ConsoleUI {
                 case "2":
                     Caretaker caretaker = selectCaretaker();
                     if (caretaker != null) {
-                        menu = new CaretakerMenu(caretaker, animalService, adoptionService, healthRecordService);
+                        menu = new CaretakerMenu(caretaker, animalService, adoptionService, healthRecordService, probationService);
                     }
                     break;
                 case "3":
