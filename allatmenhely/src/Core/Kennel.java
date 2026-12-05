@@ -25,4 +25,10 @@ public class Kennel {
     public void setAnimalType(String animalType) { this.animalType = animalType; }
     public void setCapacity(int capacity) { this.capacity = capacity; }
     public void setActive(boolean active) { this.active = active; }
+
+    @Override
+    public String toString() {
+        return "Kennel #" + id + " | Szektor: " + sectorId + " | Típus: " + animalType
+                + " | Kapacitás: " + capacity + " | " + (active ? "aktív" : "inaktív");
+    }
 }

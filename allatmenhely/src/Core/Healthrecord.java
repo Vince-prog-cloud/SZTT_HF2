@@ -21,4 +21,9 @@ public class HealthRecord {
     public String getDate() { return date; }
     public String getType() { return type; }
     public String getPerformedBy() { return performedBy; }
+
+    @Override
+    public String toString() {
+        return "#" + id + " | Állat ID: " + animalId + " | Dátum: " + date + " | Típus: " + type + " | Elvégezte: " + performedBy;
+    }
 }

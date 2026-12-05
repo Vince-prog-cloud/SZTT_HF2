@@ -14,4 +14,9 @@ public class Adopter extends User {
     public String getName() { return super.getName(); }
     public String getEmail() { return email; }
     public String getPhone() { return phone; }
+
+    @Override
+    public String toString() {
+        return "#" + id + " | " + name + " | " + email + " | " + phone;
+    }
 }

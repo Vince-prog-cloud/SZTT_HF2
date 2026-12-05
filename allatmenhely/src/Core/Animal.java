@@ -21,7 +21,7 @@ public class Animal {
         this.age = age;
         this.gender = gender;
         this.intakeDate = intakeDate;
-        this.status = STATUS_ANIMAL.ORKBEFOGADHATO; // Alapértelmezett állapot
+        this.status = STATUS_ANIMAL.OROKBEFOGADHATO; // Alapértelmezett állapot
         this.kennelId = kennelId;
         this.adoptionDate = adoptionDate;
     }
@@ -46,4 +46,13 @@ public class Animal {
     public void setIntakeDate(String intakeDate) { this.intakeDate = intakeDate; }
     public void setSpecies(String species) { this.species = species; }
     public void setGender(String gender) { this.gender = gender; }
+
+    @Override
+    public String toString() {
+        return "#" + id + " | " + name + " (" + species + ", " + breed + ", " + age + " éves, " + gender + ")"
+                + " | Státusz: " + status
+                + " | Kennel: " + (kennelId != null ? kennelId : "-")
+                + " | Bekerült: " + intakeDate
+                + (adoptionDate != null ? " | Örökbefogadva: " + adoptionDate : "");
+    }
 }
