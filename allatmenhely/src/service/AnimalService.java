@@ -12,12 +12,6 @@ import java.util.function.Predicate;
 
 public class AnimalService {
     private static final Set<String> VALID_SPECIES = Set.of("kutya", "macska");
-    private static final Set<String> VALID_STATUSES = Set.of(
-            "örökbefogadható",
-            "karanténban/kezelés alatt",
-            "próbaidőn",
-            "örökbe fogadott"
-    );
 
     private final ShelterData data;
 
@@ -89,7 +83,7 @@ public class AnimalService {
         if (age < 0) {
             throw new IllegalArgumentException("Az életkor nem lehet negatív.");
         }
-        if (status == null || !VALID_STATUSES.contains(status)) {
+        if (status == null) {
             throw new IllegalArgumentException("Érvénytelen státusz.");
         }
 
