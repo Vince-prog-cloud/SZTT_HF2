@@ -32,10 +32,6 @@ public class InfrastructureService {
             }
         }
     }
-    public void removeSector(int sectorId) {
-        data.getSectors().removeIf(sector -> sector.getId() == sectorId);
-        data.getKennels().removeIf(kennel -> kennel.getSectorId() == sectorId);
-    }
     public void deactivateSector(int sectorId) {
         for (Sector sector : data.getSectors()) {
             if (sector.getId() == sectorId) {
@@ -53,12 +49,17 @@ public class InfrastructureService {
     public List<Kennel> getAllKennels() {
         return data.getKennels();
     }
-    public Kennel addKennel(int sectorId, String animalType, int capacity) {
-        int newId = data.getKennels().stream()
-                .mapToInt(Kennel::getId)
-                .max()
-                .orElse(0) + 1;
-        Kennel newKennel = new Kennel(newId, sectorId, animalType, capacity, true);
+    public Kennel addKennel(int sectorId, int newKennelId, String animalType, int capacity) {
+        int kennelCount = 0;
+        for (Kennel k : data.getKennels()) {
+            if (k.getSectorId() == sectorId) {
+                kennelCount++;
+            }
+        }
+        if (kennelCount >= 10) {
+            throw new IllegalArgumentException("Egy szektorban maximum 10 kennel lehet.");
+        }
+        Kennel newKennel = new Kennel(newKennelId, sectorId, animalType, capacity, true);
         data.getKennels().add(newKennel);
         return newKennel;
      }
@@ -70,9 +71,6 @@ public class InfrastructureService {
                 return;
             }
         }
-    }
-    public void removeKennel(int kennelId) {
-        data.getKennels().removeIf(kennel -> kennel.getId() == kennelId);
     }
     public void deactivateKennel(int kennelId) {
         for (Kennel kennel : data.getKennels()) {

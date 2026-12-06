@@ -47,7 +47,8 @@ public class AdminMenu implements RoleMenu {
             System.out.println("\n--- Szektorok kezelése ---");
             System.out.println("1. Szektorok listázása");
             System.out.println("2. Új szektor hozzáadása");
-            System.out.println("3. Szektor törlése");
+            System.out.println("3. Szektor módosítása");
+            System.out.println("4. Szektor deaktiválása");
             System.out.println("0. Vissza");
             System.out.print("Választás: ");
 
@@ -64,10 +65,18 @@ public class AdminMenu implements RoleMenu {
                         System.out.println("Szektor sikeresen létrehozva.");
                         break;
                     case "3":
-                        System.out.print("Törlendő szektor ID: ");
+                        System.out.print("Módosítandó szektor ID: ");
+                        int sectorIdToModify = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.print("Új szektor neve: ");
+                        String newName = scanner.nextLine().trim();
+                        infrastructureService.updateSector(sectorIdToModify, newName);
+                        System.out.println("Szektor neve módosítva.");
+                        break;
+                    case "4":
+                        System.out.print("Deaktiválandó szektor ID: ");
                         int sectorId = Integer.parseInt(scanner.nextLine().trim());
-                        infrastructureService.removeSector(sectorId);
-                        System.out.println("Szektor törölve.");
+                        infrastructureService.deactivateSector(sectorId);
+                        System.out.println("Szektor deaktiválva.");
                         break;
                     case "0":
                         return;
@@ -85,7 +94,8 @@ public class AdminMenu implements RoleMenu {
             System.out.println("\n--- Kennelek kezelése ---");
             System.out.println("1. Kennelek listázása");
             System.out.println("2. Új kennel hozzáadása");
-            System.out.println("3. Kennel törlése");
+            System.out.println("3. Kennel deaktiválása");
+            System.out.println("4. Kennel adatainak módosítása");
             System.out.println("0. Vissza");
             System.out.print("Választás: ");
 
@@ -100,14 +110,28 @@ public class AdminMenu implements RoleMenu {
                         int sectorId = Integer.parseInt(scanner.nextLine().trim());
                         System.out.print("Kutya vagy macska: ");
                         String animalType = scanner.nextLine().trim();
-                        infrastructureService.addKennel(sectorId, animalType, 10);
+                        System.out.print("Kapacitás: ");
+                        int capacity = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.println("Kennel id: ");
+                        int newKennelId = Integer.parseInt(scanner.nextLine().trim());
+                        infrastructureService.addKennel(sectorId, newKennelId, animalType, capacity);
                         System.out.println("Kennel sikeresen létrehozva.");
                         break;
                     case "3":
-                        System.out.print("Törlendő kennel ID: ");
+                        System.out.print("Deaktiválandó kennel ID: ");
                         int kennelId = Integer.parseInt(scanner.nextLine().trim());
-                        infrastructureService.removeKennel(kennelId);
-                        System.out.println("Kennel törölve.");
+                        infrastructureService.deactivateKennel(kennelId);
+                        System.out.println("Kennel deaktiválva.");
+                        break;
+                    case "4":
+                        System.out.print("Módosítandó kennel ID: ");
+                        int modifyKennelId = Integer.parseInt(scanner.nextLine().trim());
+                        System.out.print("Új kutya vagy macska: ");
+                        String newAnimalType = scanner.nextLine().trim();
+                        System.out.print("Új kapacitás: ");
+                        int newCapacity = Integer.parseInt(scanner.nextLine().trim());
+                        infrastructureService.updateKennel(modifyKennelId, newAnimalType, newCapacity);
+                        System.out.println("Kennel adatai módosítva.");
                         break;
                     case "0":
                         return;
